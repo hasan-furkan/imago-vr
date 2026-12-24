@@ -1,0 +1,14 @@
+node_modules/
+dist/
+reports/
+test-results/
+playwright-report/
+.vite-cache/
+.agents/
+.claude/
+.work/
+__pycache__/
+check.log
+*.log
+*.tsbuildinfo
+.env*

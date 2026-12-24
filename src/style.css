@@ -1,0 +1,20 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #040506; color: #efe6d2; font: 400 20px/1.5 Georgia, 'Times New Roman', serif; }
+main { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1.2rem; overflow-y: auto; padding: clamp(1.5rem, 6vw, 5rem); background: #040506 url('/first.webp') center / cover no-repeat; }
+main::before { content: ''; position: fixed; inset: 0; background: linear-gradient(to top, rgb(4 5 6 / .92), rgb(4 5 6 / .7) 45%, rgb(4 5 6 / 0) 85%); }
+main > * { position: relative; }
+h1 { margin: auto 0 0; font-size: clamp(3.6rem, 11vw, 8.5rem); line-height: .9; font-weight: 400; }
+button { min-width: 15rem; min-height: 5.2rem; padding: 0 2.4rem; border: 0; border-radius: .4rem; cursor: pointer; font: inherit; font-size: 1.7rem; color: #1b1206; background: #f0b667; }
+button:hover { background: #ffcf8b; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+button:disabled { color: #a99a80; background: #2b2620; cursor: default; }
+p { margin: 0; max-width: 34rem; }
+.stage { position: fixed !important; inset: 0; touch-action: none; cursor: grab; }
+.stage.idle { visibility: hidden; }
+button.quiet { min-height: 3.4rem; font-size: 1.1rem; color: #efe6d2; background: #2b2620; }
+button.quiet:hover { background: #3a332a; }
+button.quiet:disabled { color: #a99a80; }
+a { color: #f0b667; text-underline-offset: .2em; }
+a:hover { color: #ffcf8b; }
+.small { font-size: .85rem; color: #cfc5b0; }
