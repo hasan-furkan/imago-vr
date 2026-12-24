@@ -51,7 +51,7 @@ Browsers give WebXR and the microphone only to secure pages: https, or `localhos
 
 On Windows, `scripts\headset.ps1` does all of this in one command. `-Stop` stops the server it started.
 
-`npm run build` writes the finished page to `dist/`. Any static host with https can serve it, from the root of a domain. The `Dockerfile` builds the page and serves it with nginx; `deploy/` holds the nginx settings and the headers the page needs.
+`npm run build` writes the finished page to `dist/`. Any static host with https can serve it, from the root of a domain or from a folder. Another page of the same origin can hold it in an iframe and enter with its own button: see `docs/EMBEDDING.md`. The `Dockerfile` builds the page and serves it with nginx; `deploy/` holds the nginx settings and the headers the page needs.
 
 ## The steps of the story
 

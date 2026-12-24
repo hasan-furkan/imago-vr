@@ -1,19 +1,28 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useRef } from 'react'
 import { NoToneMapping, Scene, type PerspectiveCamera } from 'three'
-import type { Sound } from './audio/sound'
+import type { Run } from './door'
 import { level } from './level'
 import { log } from './log'
 import { rehearsal } from './view/holding'
 import { Look } from './Look'
 import { Visit } from './Visit'
-import type { Breath } from './parts'
 import { VISITOR, World, wantedStep, type Assets } from './World'
-import { chooseSpace } from './xr/session'
+import { Wait } from './Wait'
+import { attach } from './xr/session'
 
-/** `session` is null on a computer without a headset. */
-export interface Run { session: XRSession | null; sound: Sound | null; breath: Breath | null }
-interface Props { run: Run | null; assets: Assets | null; onReady: () => void; onEnd: (error?: string) => void }
+/** `session` of a run is null on a computer without a headset. */
+interface Props {
+  run: Run | null
+  assets: Assets | null
+  /** The house has been drawn once. If a visit begins before that, the visitor waits in the dark. */
+  prepared?: boolean
+  /** The house will not come. */
+  failed?: boolean
+  onSurface?: () => void
+  onReady: () => void
+  onEnd: (error?: string) => void
+}
 
 declare global {
   interface Window {
@@ -41,6 +50,7 @@ function Running({ session, sound, breath, assets, onEnd }: Run & { assets: Asse
       over = true
       running.current?.dispose()
       running.current = null
+      if (import.meta.env.DEV) window.__visit = undefined
       set({ scene: new Scene() as never })
       sound?.close()
       breath?.close()
@@ -60,15 +70,9 @@ function Running({ session, sound, breath, assets, onEnd }: Run & { assets: Asse
     const seen = (): void => { log('visibility', { state: session.visibilityState }) }
     session.addEventListener('visibilitychange', seen)
     const begin = async (): Promise<void> => {
-      const space = await chooseSpace(session)
       const { xr } = renderer
-      xr.setReferenceSpaceType(space)
-      xr.setReferenceSpace(null as never)
-      xr.setFoveation(level === 'low' ? 1 : 0.7)
-      xr.setFramebufferScaleFactor(level === 'low' ? 0.85 : 1)
-      await xr.setSession(session)
+      const space = await attach(renderer, session, level === 'low')
       if (over) return
-      if (session.supportedFrameRates?.includes(72)) void session.updateTargetFrameRate(72).catch(() => undefined)
       const visit = running.current = new Visit(renderer, world, sound, space === 'local-floor', breath, hands)
       if (import.meta.env.DEV) window.__visit = visit
       xr.getReferenceSpace()?.addEventListener('reset', () => { visit.replace() })
@@ -121,15 +125,16 @@ function Prepare({ assets, onReady }: { assets: Assets; onReady: () => void }): 
 }
 
 /** The drawing surface. It is made as soon as the page opens: a headset may stop painting the page when a visit begins. */
-export function Stage({ run, assets, onReady, onEnd }: Props): React.JSX.Element {
+export function Stage({ run, assets, prepared = true, failed = false, onSurface, onReady, onEnd }: Props): React.JSX.Element {
   return (
     <Canvas
       className={run ? 'stage' : 'stage idle'} dpr={[1, 1.5]} frameloop={run ? 'always' : 'demand'}
       gl={{ antialias: true, alpha: false, powerPreference: 'high-performance', toneMapping: NoToneMapping }}
-      camera={{ near: 0.05, far: 1000, fov: 68 }}
+      camera={{ near: 0.05, far: 1000, fov: 68 }} onCreated={onSurface}
     >
       {assets && !run && <Prepare assets={assets} onReady={onReady} />}
-      {run && assets && <Running {...run} assets={assets} onEnd={onEnd} />}
+      {run?.session && !(prepared && assets) && <Wait session={run.session} assets={assets} failed={failed} onReady={onReady} onEnd={onEnd} />}
+      {run && prepared && assets && <Running {...run} assets={assets} onEnd={onEnd} />}
     </Canvas>
   )
 }

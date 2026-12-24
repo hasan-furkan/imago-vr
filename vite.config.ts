@@ -15,6 +15,8 @@ const noReload: Plugin = {
 const logFile = process.env.IMAGO_LOG
 
 export default defineConfig({
+  // Relative: the built page works at the root of a domain and in a folder of one (src/asset.ts).
+  base: './',
   cacheDir: '.vite-cache',
   plugins: [noReload, ...logFile ? [deviceLog(logFile)] : []],
   // Tells the page whether anybody listens: without it nothing is written down (src/log.ts).

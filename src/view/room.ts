@@ -1,5 +1,6 @@
 import { CircleGeometry, CubeTexture, Group, LinearFilter, LinearMipmapLinearFilter, Mesh, MeshBasicMaterial, RepeatWrapping, type BufferGeometry, type Texture } from 'three'
 import { BUMP, LIGHT, SKY, VERTEX_COMMON, shared } from './light'
+import { asset } from '../asset'
 import { lit, picture, type Shader } from './moth'
 import { fur } from './mothShaders'
 import { Pack } from './pack'
@@ -121,7 +122,7 @@ void main() {
 }
 
 async function cube(name: string, folder = 'house'): Promise<CubeTexture> {
-  const [right, left, up, front, back] = await Promise.all([0, 1, 2, 3, 4].map(k => picture(`/${folder}/${name}-${k}.webp`)))
+  const [right, left, up, front, back] = await Promise.all([0, 1, 2, 3, 4].map(k => picture(asset(`${folder}/${name}-${k}.webp`))))
   const image = (t: Texture | undefined): HTMLImageElement => t?.image as HTMLImageElement
   const empty = document.createElement('canvas')
   empty.width = empty.height = image(right).width
@@ -137,12 +138,12 @@ async function cube(name: string, folder = 'house'): Promise<CubeTexture> {
 export interface RoomAssets { room: Pack; shell: Pack; floor: Texture; stone: Texture; bark: Texture; night: CubeTexture; paint: CubeTexture; slope: CubeTexture; tint: CubeTexture }
 export async function loadRoom(): Promise<RoomAssets> {
   const tiled = async (name: string): Promise<Texture> => {
-    const t = await picture(`/${name}.webp`, 8)
+    const t = await picture(asset(`${name}.webp`), 8)
     t.wrapS = t.wrapT = RepeatWrapping
     return t
   }
   const [room, shellPack, floor, stone, bark, night, paint, slope, tint, sky] = await Promise.all([
-    Pack.load('/room.bin'), Pack.load('/house/shell.bin'), tiled('floor'), tiled('stone'), tiled('bark'), cube('night'), cube('paint'), cube('slope'), cube('tint', 'roof'), tiled('roof/sky')])
+    Pack.load(asset('room.bin')), Pack.load(asset('house/shell.bin')), tiled('floor'), tiled('stone'), tiled('bark'), cube('night'), cube('paint'), cube('slope'), cube('tint', 'roof'), tiled('roof/sky')])
   shared.uSky.value = sky
   return { room, shell: shellPack, floor, stone, bark, night, paint, slope, tint }
 }

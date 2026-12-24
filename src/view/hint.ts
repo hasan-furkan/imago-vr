@@ -1,18 +1,22 @@
 import { CanvasTexture, Mesh, MeshBasicMaterial, PlaneGeometry, SRGBColorSpace, Vector3 } from 'three'
 import type { Need } from '../core/guide'
 
-const LINES: Record<Need, readonly [string, string]> = {
+/** What can be said in the headset: what the visitor needs to know, and what is with the house. */
+export type Line = Need | 'loading' | 'failed'
+const LINES: Record<Line, readonly [string, string]> = {
   'show-hands': ['Hold up your hands,', 'or pick up the controllers.'],
   'pick-up': ['Hand tracking is off.', 'Pick up the controllers.'],
   'trigger': ['Hand tracking is off.', 'Hold things with the trigger.'],
+  'loading': ['The house is loading.', 'It takes a moment.'],
+  'failed': ['The house could not be loaded.', 'You will be taken back.'],
 }
 const FAR = 1.1
 const goal = new Vector3()
 
-/** Two lines before the visitor's eyes, only for somebody who could otherwise hold nothing. Made when it is needed. */
+/** Two lines before the visitor's eyes, only when something must be said. Made when it is needed. */
 export class Hint {
   readonly mesh = new Mesh(new PlaneGeometry(0.66, 0.66 * 280 / 1024), new MeshBasicMaterial({ transparent: true, depthTest: false, depthWrite: false, toneMapped: false }))
-  need: Need | null = null
+  need: Line | null = null
 
   constructor() {
     this.mesh.renderOrder = 40
@@ -21,7 +25,7 @@ export class Hint {
   }
 
   /** `ahead`: where the visitor looks. */
-  show(dt: number, need: Need | null, eyes: Vector3, ahead: Vector3): void {
+  show(dt: number, need: Line | null, eyes: Vector3, ahead: Vector3): void {
     const { mesh } = this
     const before = mesh.visible
     if (need && need !== this.need) this.write(LINES[need])

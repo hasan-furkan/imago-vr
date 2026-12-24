@@ -1,22 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { FirstPage } from './FirstPage'
-import { Sound } from './audio/sound'
+import { makeSounds } from './audio/sound'
+import { startSound, type Run } from './door'
 import { log } from './log'
 import { Breath, willAsk } from './parts'
-import { Stage, type Run } from './Stage'
+import { Stage } from './Stage'
 import { loadAssets, type Assets } from './World'
 import { checkSupport, requestSession, type Support } from './xr/session'
-
-function startSound(): Sound | null {
-  try {
-    const sound = new Sound()
-    sound.start()
-    return sound
-  } catch (error) {
-    log('error', { message: `no sound: ${String(error)}` })
-    return null
-  }
-}
 
 export function App(): React.JSX.Element {
   const [support, setSupport] = useState<Support | null>(null)
@@ -29,6 +19,7 @@ export function App(): React.JSX.Element {
   const breath = useRef<Breath | null>(null)
 
   useEffect(() => {
+    makeSounds()
     void checkSupport().then(result => {
       setSupport(result)
       log('page', { support: result, browser: navigator.userAgent })

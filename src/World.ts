@@ -9,6 +9,7 @@ import { dust } from './dust/skin'
 import { RoofView, shared } from './parts'
 import { LampView } from './view/lamp'
 import { Words } from './view/words'
+import { asset } from './asset'
 import { MothView, picture } from './view/moth'
 import { Pack } from './view/pack'
 import { Thrift } from './view/thrift'
@@ -19,7 +20,7 @@ export type { Place }
 
 export interface Assets { pack: Pack; color: Awaited<ReturnType<typeof picture>>; normal: Awaited<ReturnType<typeof picture>>; room: RoomAssets }
 export async function loadAssets(): Promise<Assets> {
-  const [pack, color, normal, room] = await Promise.all([Pack.load('/moth.bin'), picture('/wing-color.webp', 8), picture('/wing-normal.webp', 8), loadRoom()])
+  const [pack, color, normal, room] = await Promise.all([Pack.load(asset('moth.bin')), picture(asset('wing-color.webp'), 8), picture(asset('wing-normal.webp'), 8), loadRoom()])
   return { pack, color, normal, room }
 }
 

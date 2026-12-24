@@ -10,8 +10,11 @@ interface World extends Heard {
   lamp: Heard['lamp'] & { speed: number; swingX: number }
 }
 
-// The samples are ready long before anybody enters.
-if (typeof window !== 'undefined' && typeof Worker !== 'undefined') {
+let making = false
+/** Called early, so that the samples are ready long before anybody hears them. */
+export function makeSounds(): void {
+  if (making || typeof window === 'undefined' || typeof Worker === 'undefined') return
+  making = true
   // If it fails, each sound is made when it is first needed.
   const worker = new Worker(new URL('./makeWorker.ts', import.meta.url), { type: 'module' })
   worker.onmessage = ({ data }: MessageEvent<{ name: Made; which: number; samples: Float32Array }>) => { keep(data.name, data.which, data.samples) }
@@ -138,7 +141,7 @@ export class Sound {
 
   /** Must be called from a click. */
   start(): void { if (this.context instanceof AudioContext) void this.context.resume() }
-  close(): void { if (this.context instanceof AudioContext) void this.context.close() }
+  close(): void { if (this.context instanceof AudioContext) void this.context.close().catch(() => undefined) }
 
   private loop(rate: number): AudioBufferSourceNode {
     const source = new AudioBufferSourceNode(this.context, { buffer: this.noise, loop: true, playbackRate: rate })
