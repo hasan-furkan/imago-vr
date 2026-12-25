@@ -28,6 +28,8 @@ export interface Doing {
   /** Breath, 0..1; and what may be the beginning of one. */
   blow?: number
   stir?: number
+  /** False: no breath can be heard, so the hand round the glass is named, too. */
+  hears?: boolean
   /** A hand closed round the flame, 0..1. */
   cupped?: number
 }

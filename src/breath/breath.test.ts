@@ -134,6 +134,19 @@ test('a shut microphone is told, and is not taken for a quiet room', () => {
   expect(told.floor).toBeGreaterThan(-85)
 })
 
+test('a microphone that never gives anything but silence is told from one that only shuts when it is quiet', () => {
+  const heard = (x: Float32Array): boolean => {
+    const sense = new BlowSense()
+    for (let end = WINDOW; end <= x.length; end += RATE / 72) sense.hear(x.subarray(Math.floor(end) - WINDOW, Math.floor(end)), RATE, 1 / 72)
+    return sense.opened
+  }
+  expect(heard(new Float32Array(RATE * 5))).toBe(false)
+  // One word, and then it shuts again.
+  const said = new Float32Array(RATE * 6)
+  said.set(speech(seeded(5), -30, 1), RATE)
+  expect(heard(gated(said))).toBe(true)
+})
+
 afterEach(() => { vi.unstubAllGlobals() })
 test('refused, or no microphone at all: it says so once, and the visit goes on', async () => {
   const ask = vi.fn(() => Promise.reject(new Error('NotAllowedError')))

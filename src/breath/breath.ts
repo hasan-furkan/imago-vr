@@ -35,6 +35,9 @@ export class Breath {
 
   constructor(private readonly patience = PATIENCE) {}
 
+  /** Can a breath be heard at all? Not if the microphone was refused, is missing or switched off, or has given nothing but silence. */
+  get hears(): boolean { return this.state === 'listening' && this.sense.opened && !(this.stream?.getAudioTracks()[0]?.muted ?? true) }
+
   /** Asks once; every later call gets the same answer. Never throws. Call it from a click. */
   ask(): Promise<void> { return this.asked ??= this.open() }
 

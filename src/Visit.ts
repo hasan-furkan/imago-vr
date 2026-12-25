@@ -137,6 +137,7 @@ export class Visit {
     this.breath?.update(dt, this.sound?.output())
     doing.blow = this.breath?.blow ?? 0
     doing.stir = this.breath?.stir ?? 0
+    doing.hears = this.breath?.hears ?? false
     doing.cupped = Math.max(...this.cups)
     doing.palm = this.palms.update(dt, hands, grab.side, place, this.chest(), this.atWheel())
     for (const side of SIDES) Object.assign(free[side], hands[side], { seen: hands[side].seen && grab.side !== side })

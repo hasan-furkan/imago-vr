@@ -118,6 +118,8 @@ export class BlowSense {
   get stir(): number { return this.strength }
   /** A breath is waited for now. */
   wanted = false
+  /** Something came through the microphone at least once. A headset shuts it when it is quiet, but one that never opens is silent for good. */
+  opened = false
   readonly found = { level: -99, above: 0, low: 0, tone: 0, wide: 0, like: 0 }
   private readonly re = new Float32Array(WINDOW)
   private readonly im = new Float32Array(WINDOW)
@@ -199,6 +201,7 @@ export class BlowSense {
       this.settle(0, dt)
       return this.blow
     }
+    this.opened = true
     const above = found.above = level - Math.max(this.room.value, gate.room)
     const wide = found.wide = decibel(high) - Math.max(this.roomHigh.value, gate.room)
     found.low = low / all

@@ -36,6 +36,9 @@ export class World extends Life {
   private readonly wetFur: Object3D | undefined
   private readonly smoke = new Smoke()
   readonly words = new Words('Blow out the flame')
+  /** For whom no breath can be heard: the other way is said, too. */
+  readonly wordsOfHand = new Words('Blow out the flame,', 'or close a hand round the glass')
+  private hears = true
   private readonly airDust: AirDust
 
   constructor(assets: Assets, random?: () => number, furKind?: string) {
@@ -46,14 +49,17 @@ export class World extends Life {
     this.roofView = new RoofView(assets.room)
     this.airDust = new AirDust(random)
     this.wetFur = this.moth.reflection.getObjectByName('furLow')
-    this.scene.add(this.roofView.group, new RoomView(assets.room, this.thrift).group, this.moth.group, this.moth.reflection, this.lampView.group, this.lampView.reflection, this.smoke.mesh, this.airDust.points, this.words.mesh)
+    this.scene.add(this.roofView.group, new RoomView(assets.room, this.thrift).group, this.moth.group, this.moth.reflection, this.lampView.group, this.lampView.reflection, this.smoke.mesh, this.airDust.points, this.words.mesh, this.wordsOfHand.mesh)
   }
 
   /** `hand`: where the handle is carried to, or null. */
   update(dt: number, visitor: Place, hand: Place | null, twist?: number, doing: Doing = {}): void {
     this.think(dt, visitor, hand, twist, doing)
     this.show(dt)
-    this.words.update(dt, this.signs.words, shared.uLamp.value, visitor, this.mind.root)
+    // Which of the two is settled before they appear: they do not change while they are read.
+    if (this.signs.words === 0) this.hears = doing.hears ?? true
+    this.words.update(dt, this.hears ? this.signs.words : 0, shared.uLamp.value, visitor, this.mind.root)
+    this.wordsOfHand.update(dt, this.hears ? 0 : this.signs.words, shared.uLamp.value, visitor, this.mind.root)
   }
 
   private show(dt: number): void {
@@ -99,7 +105,7 @@ export class World extends Life {
     // Half open: the leaves of the roof, the sky, what falls, and the moonlight.
     this.roof.open = this.roof.moon = 0.5
     this.roofView.update(this.roof)
-    this.smoke.mesh.visible = this.airDust.points.visible = this.words.mesh.visible = true
+    this.smoke.mesh.visible = this.airDust.points.visible = this.words.mesh.visible = this.wordsOfHand.mesh.visible = true
   }
 
   gust = 0

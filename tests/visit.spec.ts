@@ -211,7 +211,8 @@ test('petted in the step of the flame: her signs still come, and the end does', 
   await page.waitForFunction(() => window.__visit?.holding.hands.every(hand => hand.ready))
   void page.evaluate(() => window.__emulator?.pet(30)).catch(() => undefined)
   await page.waitForFunction(() => (window.__visit?.world.mind.feeling.calm ?? 0) > 0.8, undefined, { timeout: 12_000 })
-  await page.waitForFunction(() => window.__visit?.world.words.mesh.visible === true, undefined, { timeout: 12_000 })
+  // No microphone in this browser: the words name the hand, too.
+  await page.waitForFunction(() => window.__visit?.world.wordsOfHand.mesh.visible === true, undefined, { timeout: 12_000 })
   // The hand on her is not the one that closes the flame in.
   expect(await page.evaluate(() => ({ alive: (window.__visit?.world.flame.alive ?? 0) > 0.5, cup: Math.max(...window.__visit?.cups ?? [9]) }))).toEqual({ alive: true, cup: 0 })
   await page.waitForFunction(() => window.__visit?.world.story.step === 'flight', undefined, { timeout: 25_000 })
