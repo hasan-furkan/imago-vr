@@ -30,7 +30,7 @@ export function FirstPage({ support, curious, ready, problem, onEnter, onLook }:
       )}
       {support === 'none' && (
         <>
-          <p>This story is made for a headset. Open this address in the browser of a Quest: <strong>imago-vr.ihfk.me</strong></p>
+          <p>This story is made for a headset. Open this address in the browser of a Quest: <strong>imago.ihfk.me</strong></p>
           <p><a href="https://imago.ihfk.me">See what it is about</a></p>
           {curious
             ? <button type="button" className="quiet" disabled={!ready} onClick={onEnter}>Enter with the mouse</button>

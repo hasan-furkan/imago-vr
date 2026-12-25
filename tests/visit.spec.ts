@@ -29,7 +29,7 @@ test('the first page says what a stranger needs, with a headset and without, and
   const large: string[] = []
   page.on('request', r => { if (/\.bin$/.test(r.url())) large.push(r.url()) })
   await page.goto('/')
-  await expect(page.getByText('Open this address in the browser of a Quest')).toBeVisible()
+  await expect(page.getByText('Open this address in the browser of a Quest: imago.ihfk.me')).toBeVisible()
   await expect(page.getByRole('link', { name: 'See what it is about' })).toHaveAttribute('href', 'https://imago.ihfk.me')
   await expect(page.getByRole('link', { name: 'Source code' })).toHaveAttribute('href', 'https://github.com/hasan-furkan/imago-vr')
   await expect(page.getByRole('button', { name: 'Enter VR' })).toHaveCount(0)

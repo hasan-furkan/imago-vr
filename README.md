@@ -8,8 +8,7 @@ It is made for the Quest 3S with bare hands (controllers work, too), with WebXR,
 
 The clip above is a recording from the headset.
 
-- **Try it:** open https://imago-vr.ihfk.me in the browser of a Quest.
-- Project page: https://imago.ihfk.me
+- **Try it:** open https://imago.ihfk.me in the browser of a Quest and press Enter in VR. On a computer the same address tells the story as a page.
 - Author: https://ihfk.me
 
 **What was tried:** it has been worn on a Quest 3S only, by the author. The first page and the story were worn from the public address on 2026-12-24. The entrance from the project page, with the breath on the flame, was worn on 2026-12-25. The hints about hand tracking have run only in an emulator so far. Other headsets with WebXR may work, but nobody has checked.
