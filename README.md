@@ -12,7 +12,7 @@ The clip above is a recording from the headset.
 - Project page: https://imago.ihfk.me
 - Author: https://ihfk.me
 
-**What was tried:** it has been worn on a Quest 3S only, by the author, and the first page and the hints about hand tracking were added after that and have run only in an emulator. Other headsets with WebXR may work, but nobody has checked.
+**What was tried:** it has been worn on a Quest 3S only, by the author. The first page and the story were worn from the public address on 2026-12-24. The entrance from the project page, with the breath on the flame, was worn on 2026-12-25. The hints about hand tracking have run only in an emulator so far. Other headsets with WebXR may work, but nobody has checked.
 
 ## Run it on a computer
 
